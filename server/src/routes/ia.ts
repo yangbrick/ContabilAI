@@ -10,7 +10,7 @@ const rotas: FastifyPluginAsync = async (app) => {
     try {
       return await conversar(app.db, { empresaId: eid(req), usuarioId: usuarioId(req), conversaId: b.conversa_id, mensagem: String(b.mensagem) });
     } catch (e) {
-      if (e instanceof Anthropic.AuthenticationError) return rep.code(503).send({ erro: "Configure a chave da API da Anthropic (ANTHROPIC_API_KEY) no servidor para usar o assistente." });
+      if (e instanceof Anthropic.AuthenticationError || /authentication method|apiKey/i.test((e as Error).message)) return rep.code(503).send({ erro: "Configure a chave da API da Anthropic (ANTHROPIC_API_KEY) no servidor para usar o assistente." });
       if (e instanceof Anthropic.RateLimitError) return rep.code(429).send({ erro: "Limite de uso da API atingido; tente de novo em instantes." });
       if (e instanceof Anthropic.APIError) return rep.code(502).send({ erro: `Erro da API da Anthropic: ${e.message}` });
       throw e;

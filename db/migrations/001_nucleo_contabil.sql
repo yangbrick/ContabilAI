@@ -352,7 +352,7 @@ BEGIN
            WHERE c.empresa_id = p_empresa AND c.classificacao LIKE '4.2.%' AND c.nivel = 3
            ORDER BY string_to_array(c.classificacao,'.')::int[] LOOP
     i := i + 1;
-    ordem := i; descricao := '(-) ' || initcap(lower(r.descricao));
+    ordem := i; descricao := '(-) ' || upper(left(r.descricao, 1)) || lower(substr(r.descricao, 2));
     valor := fn_mov_credor(p_empresa, r.classificacao, p_ini, p_fim); destaque := false;
     IF valor <> 0 THEN RETURN NEXT; END IF;
   END LOOP;

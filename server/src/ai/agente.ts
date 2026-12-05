@@ -49,6 +49,7 @@ export async function conversar(pool: pg.Pool, params: {
   empresaId: number; usuarioId?: number; conversaId?: number; mensagem: string;
   clienteApi?: Pick<Anthropic, "beta">;
 }): Promise<ResultadoChat> {
+  const api = params.clienteApi ?? obterCliente(); // falha cedo, antes de gravar, se faltar credencial
   const empresa = (await pool.query("SELECT * FROM empresas WHERE id = $1", [params.empresaId])).rows[0];
   if (!empresa) throw new Error("Empresa não encontrada");
 
@@ -68,7 +69,6 @@ export async function conversar(pool: pg.Pool, params: {
   mensagens.push({ role: "user", content: params.mensagem });
   const salvar = () => pool.query("UPDATE ia_conversas SET mensagens = $2, atualizado_em = now() WHERE id = $1", [conversaId, JSON.stringify(mensagens)]);
 
-  const api = params.clienteApi ?? obterCliente();
   const ctx = { pool, empresaId: params.empresaId, usuarioId: params.usuarioId, conversaId };
   const acoes: ResultadoChat["acoes"] = [];
   let resposta = "";

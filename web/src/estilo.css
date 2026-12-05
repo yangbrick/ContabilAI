@@ -1,0 +1,94 @@
+:root {
+  --fundo: #f4f6f9; --cartao: #fff; --borda: #e2e7ee; --texto: #1d2733; --suave: #66768a;
+  --primaria: #0f5ea8; --primaria-escura: #0b4a85; --verde: #1f8a4c; --vermelho: #c0392b; --amarelo: #fff6dc;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 14px; color: var(--texto);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); }
+h1 { font-size: 22px; margin: 0 0 16px; }
+h2 { font-size: 15px; margin: 0; }
+h3 { font-size: 14px; margin: 16px 0 8px; }
+input, select, textarea, button { font: inherit; border: 1px solid var(--borda); border-radius: 6px; padding: 7px 10px; background: #fff; color: inherit; }
+button { cursor: pointer; background: #fff; }
+button:hover:not(:disabled) { border-color: var(--primaria); }
+button:disabled { opacity: .5; cursor: default; }
+button.primario { background: var(--primaria); color: #fff; border-color: var(--primaria); }
+button.primario:hover:not(:disabled) { background: var(--primaria-escura); }
+button.link { border: 0; background: none; color: var(--primaria); padding: 2px 4px; }
+.layout { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
+.layout.com-chat { grid-template-columns: 230px 1fr 420px; }
+.menu { background: #0e2236; color: #cfd8e3; padding: 16px 12px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 0; height: 100vh; }
+.menu .marca, .login h1 { font-size: 20px; color: #fff; letter-spacing: .3px; }
+.marca b, .login h1 b { color: #5db0ff; }
+.menu select { width: 100%; background: #16324d; color: #fff; border-color: #24496d; }
+.menu .regime { font-size: 12px; color: #8ea3b8; text-transform: capitalize; }
+.menu nav { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; overflow: auto; }
+.menu nav button { text-align: left; background: none; border: 0; color: #cfd8e3; padding: 8px 10px; }
+.menu nav button.ativo, .menu nav button:hover:not(:disabled) { background: #16324d; color: #fff; }
+.menu .rodape { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+.menu .rodape .link { color: #8ec7ff; }
+main { padding: 24px 28px; min-width: 0; }
+.card { background: var(--cartao); border: 1px solid var(--borda); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+.card > header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.linha { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.linha .cresce { flex: 1; min-width: 200px; }
+.valor { width: 120px; text-align: right; }
+.campo-conta { width: 260px; }
+.grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grade2 > .card { margin-bottom: 0; }
+.grade2 { margin-bottom: 16px; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-weight: 600; color: var(--suave); font-size: 12px; text-transform: uppercase; letter-spacing: .3px; border-bottom: 1px solid var(--borda); padding: 6px 8px; }
+td { padding: 6px 8px; border-bottom: 1px solid #f0f3f7; vertical-align: middle; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.neg { color: var(--vermelho); }
+.sintetica td { font-weight: 600; background: #f8fafc; }
+.inativa td, .estornado td, .passado td { color: #9aa7b5; }
+.estornado td { text-decoration: line-through; }
+.vencida td { background: #fff1f0; }
+.partida td { background: #fafcff; font-size: 13px; color: var(--suave); }
+.clicavel { cursor: pointer; }
+.clicavel:hover td { background: #f3f8ff; }
+.vazio, .sub, .pequeno { color: var(--suave); font-size: 12.5px; }
+.tag { font-size: 11px; padding: 2px 7px; border-radius: 10px; background: #eef2f7; color: #3c4b5c; }
+.tag.ia { background: #efe7ff; color: #5b2bb5; }
+.tag.entrada { background: #e8f3ff; color: #0f5ea8; }
+.tag.saida { background: #e8f8ee; color: var(--verde); }
+.aviso { padding: 8px 12px; border-radius: 6px; margin-top: 8px; }
+.aviso.erro { background: #fdecea; color: #8a1f14; }
+.aviso.ok { background: #e8f6ee; color: #14572f; }
+.abas { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+.abas button.ativo { background: var(--primaria); color: #fff; border-color: var(--primaria); }
+.totais { margin-left: auto; font-variant-numeric: tabular-nums; }
+.indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.indicadores > div { background: var(--cartao); border: 1px solid var(--borda); border-radius: 10px; padding: 14px; }
+.indicadores.pequenos > div { padding: 10px; }
+.indicadores span { display: block; color: var(--suave); font-size: 12px; margin-bottom: 4px; }
+.indicadores b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.indicadores .alerta { background: var(--amarelo); cursor: pointer; }
+.relatorio .n1 td { background: #eef3f9; }
+.carregando { color: var(--suave); padding: 40px; }
+.login { min-height: 100vh; display: grid; place-items: center; background: #0e2236; }
+.login form { width: 360px; display: flex; flex-direction: column; gap: 10px; }
+.login h1 { color: var(--texto); }
+.botao-ia { position: fixed; right: 20px; bottom: 20px; background: #5b2bb5; color: #fff; border: 0; border-radius: 22px; padding: 11px 18px; box-shadow: 0 4px 14px rgba(0,0,0,.2); z-index: 5; }
+.com-chat .botao-ia { right: 440px; }
+.chat { background: #fff; border-left: 1px solid var(--borda); display: flex; flex-direction: column; height: 100vh; position: sticky; top: 0; }
+.chat header { padding: 12px; border-bottom: 1px solid var(--borda); }
+.chat header select { width: 100%; margin-top: 8px; }
+.chat .mensagens { flex: 1; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.chat .msg { max-width: 92%; }
+.chat .msg .texto { white-space: pre-wrap; padding: 9px 12px; border-radius: 10px; line-height: 1.45; }
+.chat .msg.user { align-self: flex-end; }
+.chat .msg.user .texto { background: var(--primaria); color: #fff; }
+.chat .msg.assistant .texto { background: #f3f5f8; }
+.chat .msg.erro .texto { background: #fdecea; color: #8a1f14; }
+.chat details { font-size: 12px; color: var(--suave); margin-top: 4px; }
+.chat .pensando { color: var(--suave); font-style: italic; }
+.chat .sugestoes { display: flex; flex-direction: column; gap: 8px; color: var(--suave); }
+.chat .sugestoes button { text-align: left; }
+.chat form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--borda); }
+.chat textarea { flex: 1; resize: none; height: 64px; }
+@media print { .menu, .botao-ia, .chat, .abas, .card > header .acoes { display: none !important; } .layout { display: block; } .card { border: 0; } }
+@media (max-width: 1100px) { .grade2 { grid-template-columns: 1fr; } .layout.com-chat { grid-template-columns: 230px 1fr; } .chat { position: fixed; right: 0; width: 420px; z-index: 4; } }
+.relatorio td:nth-child(2) { min-width: 240px; }
