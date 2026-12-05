@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00">
+ <NFe>
+  <infNFe Id="NFe35260199888777000166550010000012341000012345" versao="4.00">
+   <ide><cUF>35</cUF><natOp>VENDA DE MERCADORIA</natOp><mod>55</mod><serie>1</serie><nNF>1234</nNF>
+     <dhEmi>2026-01-10T10:00:00-03:00</dhEmi><tpNF>1</tpNF></ide>
+   <emit><CNPJ>99888777000166</CNPJ><xNome>DISTRIBUIDORA FORNECE LTDA</xNome><IE>111222333444</IE>
+     <enderEmit><xMun>SAO PAULO</xMun><UF>SP</UF></enderEmit></emit>
+   <dest><CNPJ>11222333000181</CNPJ><xNome>EMPRESA TESTE LTDA</xNome><IE>555666777888</IE>
+     <enderDest><xMun>CAMPINAS</xMun><UF>SP</UF></enderDest></dest>
+   <det nItem="1"><prod><cProd>A1</cProd><xProd>CANETA AZUL</xProd><NCM>96081000</NCM><CFOP>5102</CFOP><uCom>UN</uCom>
+       <qCom>1000.0000</qCom><vUnCom>8.00</vUnCom><vProd>8000.00</vProd></prod>
+     <imposto><ICMS><ICMS00><orig>0</orig><CST>00</CST><vBC>8000.00</vBC><pICMS>18.00</pICMS><vICMS>1440.00</vICMS></ICMS00></ICMS>
+       <PIS><PISAliq><CST>01</CST><vBC>8000.00</vBC><pPIS>1.65</pPIS><vPIS>132.00</vPIS></PISAliq></PIS>
+       <COFINS><COFINSAliq><CST>01</CST><vBC>8000.00</vBC><pCOFINS>7.60</pCOFINS><vCOFINS>608.00</vCOFINS></COFINSAliq></COFINS></imposto></det>
+   <det nItem="2"><prod><cProd>B2</cProd><xProd>CADERNO 100 FOLHAS</xProd><NCM>48202000</NCM><CFOP>5102</CFOP><uCom>UN</uCom>
+       <qCom>200.0000</qCom><vUnCom>10.00</vUnCom><vProd>2000.00</vProd></prod>
+     <imposto><ICMS><ICMS00><orig>0</orig><CST>00</CST><vBC>2000.00</vBC><pICMS>18.00</pICMS><vICMS>360.00</vICMS></ICMS00></ICMS></imposto></det>
+   <total><ICMSTot><vBC>10000.00</vBC><vICMS>1800.00</vICMS><vST>0.00</vST><vProd>10000.00</vProd><vFrete>0.00</vFrete>
+     <vDesc>0.00</vDesc><vIPI>0.00</vIPI><vPIS>132.00</vPIS><vCOFINS>608.00</vCOFINS><vNF>10000.00</vNF></ICMSTot></total>
+   <cobr><dup><nDup>001</nDup><dVenc>2026-02-09</dVenc><vDup>5000.00</vDup></dup><dup><nDup>002</nDup><dVenc>2026-03-11</dVenc><vDup>5000.00</vDup></dup></cobr>
+  </infNFe>
+ </NFe>
+ <protNFe versao="4.00"><infProt><chNFe>35260199888777000166550010000012341000012345</chNFe><cStat>100</cStat></infProt></protNFe>
+</nfeProc>

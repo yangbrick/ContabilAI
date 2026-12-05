@@ -1,0 +1,15 @@
+{
+  "name": "contabilai",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Sistema contábil completo com IA embutida (Claude) trabalhando direto no banco de dados",
+  "workspaces": ["server", "web"],
+  "scripts": {
+    "dev": "npm run dev -w server & npm run dev -w web",
+    "migrate": "npm run migrate -w server",
+    "build": "npm run build -w web",
+    "start": "npm run start -w server",
+    "test": "npm test -w server",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w web"
+  }
+}

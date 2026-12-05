@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00">
+ <NFe>
+  <infNFe Id="NFe35260111222333000181550010000000011000000011" versao="4.00">
+   <ide><mod>55</mod><serie>1</serie><nNF>1</nNF><natOp>VENDA</natOp><dhEmi>2026-01-20T09:00:00-03:00</dhEmi><tpNF>1</tpNF></ide>
+   <emit><CNPJ>11222333000181</CNPJ><xNome>EMPRESA TESTE LTDA</xNome><enderEmit><xMun>CAMPINAS</xMun><UF>SP</UF></enderEmit></emit>
+   <dest><CNPJ>44555666000177</CNPJ><xNome>PAPELARIA CLIENTE ME</xNome><enderDest><xMun>CAMPINAS</xMun><UF>SP</UF></enderDest></dest>
+   <det nItem="1"><prod><cProd>A1</cProd><xProd>CANETA AZUL</xProd><CFOP>5102</CFOP><uCom>UN</uCom><qCom>1000</qCom><vUnCom>20.00</vUnCom><vProd>20000.00</vProd></prod>
+     <imposto><ICMS><ICMS00><CST>00</CST><vBC>20000.00</vBC><pICMS>18.00</pICMS><vICMS>3600.00</vICMS></ICMS00></ICMS></imposto></det>
+   <total><ICMSTot><vBC>20000.00</vBC><vICMS>3600.00</vICMS><vST>0</vST><vProd>20000.00</vProd><vFrete>0</vFrete><vDesc>0</vDesc>
+     <vIPI>0</vIPI><vPIS>0</vPIS><vCOFINS>0</vCOFINS><vNF>20000.00</vNF></ICMSTot></total>
+  </infNFe>
+ </NFe>
+</nfeProc>
